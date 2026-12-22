@@ -182,16 +182,17 @@ want to do with the formalisation in the end.
     \textit{Induction Hypothesis}: $k^3 + 11k$ is divisible by $6$.
     \begin{compactenum}
     \item By algebra, we have
-      $(k + 1)^3 + 11(k + 1) = k^3 + 3k^2 + 3k + 1 + 11k + 11 =
-      k^3 + 3k^2 + 14k + 12$.
-    \item By the induction hypothesis there exists some $k'$ such
-      that $k = 6k'$. Thus we have
-      $k^3 + 3k^2 + 14k + 12 = (6k')^3 + 3(6k')^2 + 14(6k') + 12$.
-    \item By algebra, we have
-      $(6k')^3 + 3(6k')^2 + 14(6k') + 12 =
-       6(6^2k'^3) + 6(3\cdot 6k'^2) + 6(14k') + 6\cdot 2 =
-       6(6^2k'^3 + 3\cdot 6k'^2 + 14k' + 2)
-      $, which is divisible by $6$.
+      $(k + 1)^3 + 11(k + 1) = k^3 + 3k^2 + 3k + 1 + 11k + 11$.
+    \item By the induction hypothesis we know that $k^3 + 11k$ is
+      divisible by $6$. It remains to be shown that
+      $3k^2 + 3k + 12$ is divisible by $6$.
+    \item $12$ is clearly divisible by $6$. It remains to be shown
+      that $3k^2 + 3k$ is divisible by $6$.
+    \item By algebra $3k^2 + 3k = 3k(k + 1)$.
+    \item Since $k$ and $k+1$ are consecutive numbers, one of them
+      has to be even. This means that $k(k + 1) = 2k'$ for some $k'$.
+    \item Thus, $3k(k + 1) = 3\cdot2k' = 6k'$, which is clearly
+      divisible by $6$.
     \end{compactenum}
     $\square$
   \end{itemize}

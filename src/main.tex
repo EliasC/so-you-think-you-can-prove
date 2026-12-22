@@ -196,7 +196,7 @@ we get rid of this ambiguity:
 \end{itemize}
 
 \noindent
-Note also that have not \emph{defined} how to identify a banana or
+Note also that we have not \emph{defined} how to identify a banana or
 that an object is yellow, which may or may not be important for
 what you want to do with these predicates. The important step for
 now is that we have put a name on these properties.\footnote{There
@@ -234,7 +234,7 @@ takes two or more arguments is often called a \emph{relation}.
     \mathit{male}(p) ~\land~
     \mathit{happy}(p)
   \]
-  Again, we can learn from this example is that it is perfectly
+  Again, we can learn from this example that it is perfectly
   possible to formalise propositions which are not true: most of
   us will have met bus drivers who do not identify as male or who
   we would not classify as happy.
@@ -257,8 +257,8 @@ drivers.
     satisfies this property. }
 
   If we assume the existence of a $\mathit{filter}$ operation and
-  a relation $\mathit{member}$ that holds if a given integer is in
-  a given list, we can formalise the this property as a
+  a relation $\mathit{member}$ that holds if a given element is in
+  a given list, we can formalise this property as a
   proposition:
   \[
     \forall P, x, l.~P(x) ~\land~ \mathit{member}(x, l)
@@ -277,13 +277,13 @@ drivers.
   separate elements of the list with semicolons:
 
   \[
-      \mathit{list} ::= \epsilon ~|~ x; \mathit{list}
+      l ::= \epsilon ~|~ x; l
   \]
 
   \noindent
   We then continue to define the operation $\mathit{filter}$ which
   produces a filtered list given some predicate $P$. We write this
-  as a function over $\mathit{list}$ as defined above:
+  as a function over $l$ as defined above:
 
   $\mathit{filter}(l, P) =
   \begin{cases}
@@ -315,9 +315,9 @@ drivers.
   it is a member of the rest of the list:
 
   \[
-    \frac{}{~\mathit{member}(x, x; \mathit{list})~}
+    \frac{}{~\mathit{member}(x, x; l)~}
     \qquad
-    \frac{~\mathit{member}(x, \mathit{list})~}{~\mathit{member}(x, y; \mathit{list})~}
+    \frac{~\mathit{member}(x, l)~}{~\mathit{member}(x, y; l)~}
   \]
 
 \end{example}
@@ -376,7 +376,7 @@ drivers.
 \section{``Oh yeah? Prove it!''}
 
 How does one ensure that only correct steps are taken in a proof?
-This is varies depending on how formal you want to be in your
+This varies depending on how formal you want to be in your
 proof. In the end, the point of a proof is convincing someone that
 a proposition holds. Sometimes the right level of formality is
 just using natural language, and sometimes the right level is to
@@ -529,7 +529,7 @@ fancy names of logical \emph{and} and logical \emph{or}.
 %
 A conjunction $A \land B$ is true if both $A$ and $B$ are true.
 %
-A disjunction $A \lor B$ is true if at least one of $A$ and $B$ are true.
+A disjunction $A \lor B$ is true if at least one of $A$ and $B$ is true.
 
 \paragraph{In the Goal}
 If our goal is a conjunction $A \land B$, we need to show both $A$
@@ -746,20 +746,20 @@ smaller versions of itself. This includes trees, lists, programs,
 For example, recall the definition of lists from
 Example~\ref{ex:filter}:
 \[
-  \mathit{list} ::= \epsilon ~|~ x; \mathit{list}
+  l ::= \epsilon ~|~ x; l
 \]
 We can prove some property $P$ of lists by using \emph{structural
   induction}. We start by showing the base case, that $P$ holds
 for the empty list $\epsilon$, and then we show the inductive
 case, that $P$ holds for some arbitrary but non-empty list
-$x;\mathit{list}$, assuming that $P$ holds for the sublist
-$\mathit{list}$.
+$x;l$, assuming that $P$ holds for the sublist
+$l$.
 %
 The intuition is the same as for induction over numbers: the base
 case gives us $P(\epsilon)$, and then the inductive case gives us
-$P(x;\epsilon)$ (for any $x$ and for $\mathit{list} = \epsilon$),
+$P(x;\epsilon)$ (for any $x$ and for $l = \epsilon$),
 and then $P(y;x;\epsilon)$ (for any $y$ and for
-$\mathit{list} = x;\epsilon$), and so on up to a list of arbitrary
+$l = x;\epsilon$), and so on up to a list of arbitrary
 length.\footnote{The similarities become even more apparent when
   you consider Peano's definition of natural numbers $n$:
   $n ::= 0 ~|~ S~n$. A natural number is either zero, or the
@@ -780,9 +780,9 @@ length.\footnote{The similarities become even more apparent when
   \end{cases}$
 
   \[
-    \frac{}{~\mathit{member}(x, x; \mathit{list})~}
+    \frac{}{~\mathit{member}(x, x; l)~}
     \qquad
-    \frac{~\mathit{member}(x, \mathit{list})~}{~\mathit{member}(x, y; \mathit{list})~}
+    \frac{~\mathit{member}(x, l)~}{~\mathit{member}(x, y; l)~}
   \]
 
   The proposition we want to prove is the following:
@@ -809,7 +809,7 @@ length.\footnote{The similarities become even more apparent when
     \begin{compactenum}
     \item By \textit{Assumption 1}, we have
       $\mathit{member}(x, \epsilon)$. But this is impossible,
-      since both derivation rules of $\mathit{member}$ requires a
+      since both derivation rules of $\mathit{member}$ require a
       non-empty list. The base case thus holds vacuously.
     \end{compactenum}
   \item \textbf{Inductive Case}: $l = y; l'$ \footnote{We pick the name $y$ since $x$ is already in use in our assumptions.}\\
@@ -841,7 +841,7 @@ length.\footnote{The similarities become even more apparent when
           $\mathit{member}(x, x; \mathit{filter}(l', P))$ by the
           first derivation rule of $\mathit{member}$.
         \end{compactenum}
-      \item \textbf{Case 2}: $\mathit{member}(x; l')$
+      \item \textbf{Case 2}: $\mathit{member}(x, l')$
         (\textit{Assumption 3}). \\
         Need to show
         $\mathit{member}(x, \mathit{filter}(y; l', P))$.
@@ -864,7 +864,7 @@ length.\footnote{The similarities become even more apparent when
 
 \noindent
 Most parts of a proof by induction can be done mechanically
-without thinking. The creative parts is choosing which variable to
+without thinking. The creative parts are choosing which variable to
 do induction over and figuring out which steps to take in order to
 get to the thing you have to prove. As long as we have a clear
 structure, filling in the cases, assumptions, the induction
@@ -942,7 +942,7 @@ in one's tool box. % Personally, I reach for it when something
 %   not \emph{constructive}.}
 
 \begin{example}
-  Show that there exists two irrational numbers $a$ and $b$ such
+  Show that there exist two irrational numbers $a$ and $b$ such
   that $a^b$ is rational:
   \[
     \exists a, b \notin \mathbb{Q} . a^b \in \mathbb{Q}
@@ -1034,7 +1034,7 @@ does \emph{not} hold.\footnote{Don't worry if this distinction
     $a - b = n\frac{a}{n} - n\frac{b}{n} = n(\frac{a}{n} -
     \frac{b}{n})$, which is clearly divisible by $n$.}
 
-  To show that the number of primes is infinite, \emph{i.e.} that is it not finite, we start by
+  To show that the number of primes is infinite, \emph{i.e.} that it is not finite, we start by
   assuming that there is a finite number of primes and list all of
   them as $p_1, p_2, \dots,p_n$.
   \begin{compactenum}
